@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى سوسو 🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           التنسيق الجمالي والمتجاوب (CSS)
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f7f9f4 0%, #eef3e8 100%);
+            color: #2d4a22;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* حاوية الخلفية المتحركة */
+        .animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .falling-element {
+            position: absolute;
+            animation: fall linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* تصميم الأقسام والكروت */
+        .page-section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 380px; 
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(100, 120, 90, 0.12);
+            backdrop-filter: blur(8px);
+            border: 2px solid #e1ead8;
+            position: relative;
+            z-index: 20;
+        }
+
+        /* الكارت الترحيبي الأول */
+        .badge {
+            background-color: #fbf5e6;
+            color: #bfa15f;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .moon-icon {
+            font-size: 55px;
+            margin: 15px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 34px;
+            color: #386641;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .main-p {
+            font-size: 16px;
+            color: #556b4f;
+            line-height: 1.6;
+        }
+
+        .decorations {
+            font-size: 24px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .scroll-down {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #bfa15f;
+        }
+
+        .scroll-down .arrow {
+            animation: bounce 1.5s infinite;
+            font-size: 18px;
+            margin-top: 4px;
+        }
+
+        /* تصميم الخروف والعداد */
+        .sub-text {
+            font-size: 14px;
+            color: #7a946f;
+            margin-bottom: 20px;
+        }
+
+        .sheep-container {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            background: #f1f6ed;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #a7c957;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .sheep-graphic {
+            font-size: 65px;
+            user-select: none;
+        }
+
+        .counter-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #386641;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .action-btn {
+            background: #386641;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(56, 102, 65, 0.25);
+            margin-bottom: 15px;
+            width: 80%;
+            transition: background 0.2s;
+        }
+
+        .action-btn:active {
+            background: #2b4f32;
+        }
+
+        .message-box {
+            background: #f9fbf7;
+            border: 1px solid #e1ead8;
+            padding: 15px;
+            border-radius: 16px;
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: #386641;
+            line-height: 1.5;
+        }
+
+        /* صندوق الرسائل المكتوبة حرف بحرف */
+        .memory-box {
+            background: #ffffff;
+            border: 1px solid #e1ead8;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 15px;
+            text-align: right;
+            position: relative;
+        }
+
+        .memory-box p {
+            font-size: 14px;
+            color: #2d4a22;
+            line-height: 1.7;
+            font-weight: 600;
+            white-space: pre-line;
+        }
+
+        /* معرض الصور المحدث لعرض الصور تحت بعض بشكل منسق */
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .uploaded-photo {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid #e1ead8;
+            box-shadow: 0 4px 12px rgba(100, 120, 90, 0.08);
+        }
+
+        /* قسم الفيديو النهائي المطور */
+        .video-box {
+            margin-top: 25px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #ccd9c3;
+            background: #fafbfa;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .video-box h3 {
+            background: #f4f7f0;
+            padding: 10px;
+            font-size: 14px;
+            color: #386641;
+            border-bottom: 1px solid #ccd9c3;
+        }
+
+        .video-box video {
+            width: 100%;
+            max-height: 400px;
+            display: block;
+            border-radius: 0 0 14px 14px;
+            background-color: #000;
+        }
+
+        /* شاشة الحماية والباسورد */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #f4f7f0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.4s ease;
+        }
+
+        .password-card {
+            border: 2px solid #bfa15f !important;
+        }
+
+        .lock-icon { font-size: 45px; margin-bottom: 10px; }
+        .hint-text {
+            font-size: 13px; color: #7a946f; background: #fff;
+            padding: 10px; border-radius: 10px; margin: 15px 0;
+            border-right: 4px solid #bfa15f; text-align: right;
+            line-height: 1.5;
+        }
+
+        #passwordInput {
+            width: 100%; padding: 12px; border-radius: 50px;
+            border: 2px solid #ccd9c3; text-align: center;
+            font-size: 15px; margin-bottom: 12px; outline: none;
+        }
+
+        .error-msg { color: #bc4749; font-size: 13px; font-weight: 600; margin-top: 5px; }
+
+        /* زر كتم الصوت العائم */
+        .audio-control {
+            position: fixed; bottom: 20px; left: 20px;
+            background: rgba(56, 102, 65, 0.9); color: white;
+            width: 42px; height: 42px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 999; font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* الأنيميشن */
+        .hidden-card { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .show-card { opacity: 1; transform: translateY(0); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="audio-control" id="audioToggle" style="display: none;">🔊</div>
+
+    <div class="animation-container" id="animationContainer"></div>
+
+    <div class="overlay" id="lockScreen">
+        <div class="card password-card">
+            <div class="lock-icon">🔒</div>
+            <h2>الموقع محمي بكلمة سر</h2>
+            <p class="hint-text">💡 التلميح: "أجمل دعوة بتمناها ليك في كل بداية سنة جديدة مع بعض.." (اكتبها بالهـ مش التاء المربوطة وبدون تنوين)</p>
+            <input type="text" id="passwordInput" placeholder="اكتب كلمة السر هنا..." autocomplete="off">
+            <button class="action-btn" id="unlockBtn">دخول 🔑</button>
+            <p id="errorMsg" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="mainContent" style="display: none;">
+        
+        <section class="page-section">
+            <div class="card">
+                <span class="badge">✦ عيد الأضحى المبارك ✦</span>
+                <div class="moon-icon">🌙</div>
+                <h1>عيد مبارك يا سوسو</h1>
+                <p class="main-p">كل عام وأنتِ بخير وصحة وسعادة<br>اتمنى تقرأي الكلام ده للآخر.. 🤍</p>
+                <div class="decorations">
+                    <span>🏮</span><span>⭐</span><span>🏮</span>
+                </div>
+                <div class="scroll-down">
+                    <p>اسكرول لتحت</p>
+                    <div class="arrow">↓</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="card">
+                <h2>اضغطي على الخروف 🐑</h2>
+                <p class="sub-text">كل ضغطة بطلع كلمة من قلبي ليكي 🌙</p>
+                
+                <div class="sheep-container" id="sheepBtn">
+                    <div class="counter-badge" id="clickCounter">0</div>
+                    <div class="sheep-graphic">🐑</div>
+                </div>
+
+                <button class="action-btn" id="sheepActionBtn">اضغطي هنا 👇</button>
+
+                <div class="message-box">
+                    <p id="dynamicMessage">اضغطي على الخروف لتبدأ المفاجأة!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" id="memoriesSection" style="display: none;">
+            <div class="card hidden-card" id="memoriesCard">
+                <h2>علشانك يا سوسو 🤍</h2>
+                <p class="sub-text">كلام طالع من جوا قلبي بجد 🌿</p>
+                
+                <div class="memory-box">
+                    <p id="finalLongMessage"></p>
+                </div>
+
+                <div class="memory-box" id="secondMessageBox" style="display: none; margin-top: 15px;">
+                    <p id="finalLongMessage2"></p>
+                </div>
+
+                <div class="image-gallery" id="imageGallery" style="display: none;">
+                    <img src="1.jpeg" alt="ذكرياتنا الأولى" class="uploaded-photo">
+                    <img src="2.jpeg" alt="ذكرياتنا الثانية" class="uploaded-photo">
+                    <img src="3.jpeg" alt="ذكرياتنا الثالثة" class="uploaded-photo">
+                    <img src="4.jpeg" alt="ذكرياتنا الرابعة" class="uploaded-photo">
+                </div>
+
+                <div class="video-box" id="videoContainer" style="display: none;">
+                    <h3>فيديو علشانك 🎬</h3>
+                    <video controls id="myVideo" playsinline preload="auto">
+                        <source src="1000233002.mp4" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو الحالي.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "كل سنه وانتي معايا";
+        const lockScreen = document.getElementById('lockScreen');
+        const passwordInput = document.getElementById('passwordInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        const mainContent = document.getElementById('mainContent');
+        const bgMusic = document.getElementById('bgMusic');
+        const audioToggle = document.getElementById('audioToggle');
+
+        // عبارات الخروف الـ 9 التمهيدية
+        const messages = [
+            "عيد مبارك وكل عام وانتي طيبه وبخير يا سوسو ✨",
+            "كل سنه وانتي منوره دنيتي وبصحه وسلامه 🥰",
+            "تقبل الله منا ومنكم صالح الأعمال يارب 🤲",
+            "يارب دايماً أيامك كلها فرحه وسعاده وراحة بال 🎈",
+            "كل عام وأنتي أغلى وأجمل حاجه حصلت في حياتي 🌙",
+            "أضحى مبارك وضحكتك الملاك دي مش مفارقه وشك 🌟",
+            "أنا بكتبلك الكلام ده من كل قلبي وندمان بجد.. 🌿",
+            "حبيت أعملك الويب سايت ده عشان أقولك فيه كل اللي جوايا.. 🤍",
+            "في رسالة صريحة ومفاجأة مستنياكي.. انزلي تحت دلوقتي حالا! 👇"
+        ];
+
+        // تقسيم كلامك لفقرتين
+        const part1Text = "مش عارف أبدأ كلامي منين ولا عارف العيد ده داخل عليا إزاي وأنتي مش معايا.. بس كان لازم أكتبلك وأقولك كل سنة وأنتي طيبة وكل سنة وأنتي أغلى وأجمل حاجة حصلت في دنيتي ويارب دايما تكوني بخير وفي أحسن حال وتكون أيامك كلها فرحة وراحة بال وضحكتك الملاك دي مش مفارقة وشك أبدا.\n\nأنا بكتبلك دلوقتي وأنا حاسس بغربة رهيبة وسط كل الناس.. العيد ملوش أي طعم من غيرك والدنيا كلها باهتة ومطفية وملهاش لون وأنتي بعيدة عني أنتي كنتي العيد بالنسبة ليا كنتي الفرحة اللي ببدأ بيها يومي وضحكتك وصوتك هما اللي كانوا بيخلوا لأي حاجة معنى في حياتي.\n\nأول مرة في عمري أحس إن الأيام كلها شبه بعضها وإن يوم العيد مبيفرقش عن أي يوم عادي بل بالعكس.. الوجع في العيد بيزيد أضعاف لأني كل ما بتلفت حوالي بفتكر كل لحظة حلوة وكل كلمة وكل ضحكة عشناها سوا وبفتكر قد إيه كنت غبي وأعمى لما ضيعت كل الجنة دي من إيدي بسبب تسرعي وغلطاتي اللي مش هسامح نفسي عليها طول ما أنا عايش.. أنا مش إنسان وحش والله بس أنا غلطت غلطة عمري ومني لله على كل ثانية زعلتك فيها.";
+
+        const part2Text = "بجد وحشاني.. وحشاني فوق ما تتخيلي وفوق ما قلبي قادر يتحمل وحشني كلامنا وتفاصيلنا الصغيرة وسهرنا وحكاياتنا.. وحشني اليوم اللي كان بيبدأ بيكي وبيتزين بوجودك وبصوتك اللي كان بيهون عليا الدنيا باللي فيها أنا مهدود ومكسور من جوايا وتعبت تعبت بجد من إني ألبس قناع القوة وأبان قدام الدنيا كلها إني عادي وجامد ومبحسش في حين إن الحقيقة المرة إني من غيرك تايه مكسور ومش عارف أكمل يومي صح.. يومي ناقص روحه اللي هي انتي.\n\nأنا راضي بكل حاجة دلوقتي راضي بأي معاملة هتعامليها ليا وراضي بأي برود أو قسوة هشوفها منك لأن أنا اللي غلطت ومستعد أتحمل أي عقاب شايفاه مناسب ومستعد أعمل المستحيل وأدفع عمري كله تمن بس عشان ترجعي تنوري دنيتي تاني ونصلح كل اللي انكسر ونبدأ من جديد على نظافة.\n\nمش هينفع نكون أغراب بعد كل اللي كان بينا.. والله ولا عقلي ولا قلبي قادرين يستوعبوا إننا نعدي من جنب بعض وم نكلمش بعض أنا حياتي كلها تحت أمرك وفي إيديكي، وأملي في ربنا كبير إن العيد الجاي تكوني جنبي ومعايا وتكوني رجعتي لمكانك اللي مفيش أي حد في الكون كله مهما قابلت أو شفت هيقدر يملأه غيرك.. لأنك ببساطة مش بتتعوضي ومفيش بنت هتاخد مكانك في قلبي ولا في تفكيري ليوم الدين.. أنتِ الأولى والأخيرة في قلبي وأنتي الحب اللي مش هيتكرر تاني.\n\nنفسي تفضلي تضحكي على طول ومفيش أي حاجة في الدنيا تغيب الضحكة دي عن وشك لأن ضحكتك دي هي اللي بتنور الدنيا كلها في عيني وبتديني الأمل كل سنة وأنتي روحي وكل سنة وأنتي في بالي وخيالي وفوق كل دنيتي يا حياتي خليكي دايما فاكرة وعارفة إني لسه مستني وهفضل مستني وواقف في مكاني لآخر نفس في عمري مستني اليوم اللي تبصيلي فيه نظرة رضا تانية وتديني فرصة أثبتلك فيها إني مقدرش أعيش من غيرك بحبك وندمان لحد الوجع على كل ثانية بتعدي وأنتِ مش معايا.";
+
+        let count = 0;
+        let isTyping = false; 
+
+        // فحص الباسورد ودخول الموقع
+        function checkPassword() {
+            let input = passwordInput.value.trim().replace(/ة/g, 'ه');
+            let target = CORRECT_PASSWORD.replace(/ة/g, 'ه');
+
+            if (input === target) {
+                lockScreen.style.opacity = '0';
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    audioToggle.style.display = 'flex';
+                    bgMusic.play().catch(e => console.log("المتصفح حجب تشغيل الصوت تلقائياً: ", e));
+                }, 400);
+            } else {
+                errorMsg.textContent = "❌ كلمة السر غير صحيحة، ركزي في التلميح!";
+                passwordInput.style.border = "2px solid #bc4749";
+            }
+        }
+
+        unlockBtn.addEventListener('click', checkPassword);
+        passwordInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPassword(); });
+
+        // زر كتم/تشغيل الأغنية
+        audioToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                audioToggle.innerText = "🔊";
+            } else {
+                bgMusic.pause();
+                audioToggle.innerText = "🔇";
+            }
+        });
+
+        // دالة تأثير الآلة الكاتبة (حرف بحرف)
+        function typeWriter(text, elementId, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.textContent = ""; 
+            isTyping = true;
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    isTyping = false;
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        // منطق ضغطات الخروف
+        const sheepBtn = document.getElementById('sheepBtn');
+        const sheepActionBtn = document.getElementById('sheepActionBtn');
+        const clickCounter = document.getElementById('clickCounter');
+
+        function handleSheepClick() {
+            if (isTyping) return; 
+
+            count++;
+            clickCounter.textContent = count;
+            
+            sheepBtn.style.transform = "scale(0.9)";
+            setTimeout(() => sheepBtn.style.transform = "scale(1)", 100);
+
+            for(let i=0; i<5; i++) createFallingElement();
+
+            if (count <= messages.length) {
+                typeWriter(messages[count - 1], 'dynamicMessage', 35, () => {
+                    if (count === 9) {
+                        revealMemoriesSection();
+                    }
+                });
+            }
+        }
+
+        sheepBtn.addEventListener('click', handleSheepClick);
+        sheepActionBtn.addEventListener('click', handleSheepClick);
+
+        // إظهار قسم الذكريات والرسائل الطويلة بالتتابع والانتهاء بالصور والفيديو
+        function revealMemoriesSection() {
+            const memoriesSection = document.getElementById('memoriesSection');
+            const memoriesCard = document.getElementById('memoriesCard');
+            
+            memoriesSection.style.display = 'flex';
+            setTimeout(() => {
+                memoriesCard.classList.add('show-card');
+                memoriesSection.scrollIntoView({ behavior: 'smooth' });
+
+                setTimeout(() => {
+                    typeWriter(part1Text, 'finalLongMessage', 25, () => {
+                        
+                        document.getElementById('secondMessageBox').style.display = 'block';
+                        typeWriter(part2Text, 'finalLongMessage2', 25, () => {
+                            
+                            // بعد انتهاء الرسائل بالكامل، تظهر الـ 4 صور والفيديو المعدل
+                            document.getElementById('imageGallery').style.display = 'flex';
+                            document.getElementById('videoContainer').style.display = 'block';
+                        });
+                    });
+                }, 800);
+            }, 200);
+        }
+
+        // نظام تساقط النجوم والأشكال في الخلفية
+        const emojis = ['⭐', '🌙', '🏮', '✨'];
+        const container = document.getElementById('animationContainer');
+
+        function createFallingElement() {
+            const element = document.createElement('div');
+            element.classList.add('falling-element');
+            element.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = Math.random() * 3 + 2 + 's';
+            element.style.fontSize = Math.random() * 12 + 12 + 'px';
+            container.appendChild(element);
+            setTimeout(() => element.remove(), 4000);
+        }
+        setInterval(createFallingElement, 600);
+    </script>
+</body>
+</html>
